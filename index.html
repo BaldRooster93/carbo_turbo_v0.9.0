@@ -1,14 +1,14 @@
 <html lang="en-us"><script src="https://pygame-web.github.io/cdn/0.9.3/pythons.js" type=module id="site" data-python="python3.12" data-LINES=42 data-COLUMNS=132 data-os="vtx,snd,gui" async defer>#<!--
 
 print("""
-Loading Carbo Turbo from carbo_turbo_v0.8.0_compiled.apk
+Loading Carbo Turbo from carbo_turbo_v0.9.0_protected.apk
     Pygbag Version : 0.9.3
     Template Version : 0.9.3
     Python  : 3.12
     CDN URL : https://pygame-web.github.io/cdn/0.9.3/
     Screen  : 360x640
     Title   : Carbo Turbo
-    Folder  : carbo_turbo_v0.8.0_compiled
+    Folder  : carbo_turbo_v0.9.0_protected
     Authors : pgw
     SPDX-License-Identifier: cookiecutter.spdx
 
@@ -23,28 +23,28 @@ from pathlib import Path
 # do not rename
 async def custom_site():
     import embed
-    platform.document.body.style.background = "#000000"
+    platform.document.body.style.background = "#7f7f7f"
 
     platform.window.transfer.hidden = true
     platform.window.canvas.style.visibility = "visible"
 
 
-    bundle = "carbo_turbo_v0.8.0_compiled"
+    bundle = "carbo_turbo_v0.9.0_protected"
 
     # the C or js loader could do that but be explicit.
-    appdir = Path(f"/data/data/{bundle}") # /data/data/carbo_turbo_v0.8.0_compiled
+    appdir = Path(f"/data/data/{bundle}") # /data/data/carbo_turbo_v0.9.0_protected
     appdir.mkdir()
 
 
     # unpack filesystem from compressed archive into work dir
     if platform.window.location.host.find('.itch.zone')>0:
         import zipfile
-        async with platform.fopen("carbo_turbo_v0.8.0_compiled.apk", "rb") as archive:
+        async with platform.fopen("carbo_turbo_v0.9.0_protected.apk", "rb") as archive:
             with zipfile.ZipFile(archive) as zip_ref:
                 zip_ref.extractall(appdir.as_posix())
     else:
         import tarfile
-        async with platform.fopen("carbo_turbo_v0.8.0_compiled.tar.gz", "rb") as archive:
+        async with platform.fopen("carbo_turbo_v0.9.0_protected.tar.gz", "rb") as archive:
             tar = tarfile.open(fileobj=archive, mode="r:gz")
             tar.extractall(path=appdir.as_posix(), filter='tar')
             tar.close()
@@ -151,7 +151,7 @@ config = {
     gui_divider : 2,
     ume_block : 1,
     can_close : 0,
-    archive : "carbo_turbo_v0.8.0_compiled",
+    archive : "carbo_turbo_v0.9.0_protected",
     gui_debug : 2,
     cdn : "https://pygame-web.github.io/cdn/0.9.3/",
     autorun : 0,
@@ -181,7 +181,8 @@ function show_infobox() {
     <title>Carbo Turbo</title>
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="height=device-height, initial-scale=1.0">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes"/>
 
@@ -219,31 +220,27 @@ function show_infobox() {
         /* the canvas *must not* have any border or padding, or mouse coords will be wrong */
         /* average size of droid screen 470dp x 320dp  */
         canvas.emscripten {
-            border: 0;
-            padding: 0;
-            background: #000;
-            width: min(100vw, 56.25vh) !important;
-            height: min(100vh, 177.7777778vw) !important;
-            width: min(100vw, 56.25dvh) !important;
-            height: min(100dvh, 177.7777778vw) !important;
-            aspect-ratio: 9 / 16;
-            image-rendering: pixelated;
-            touch-action: none;
-            position: absolute;
-            inset: 0;
-            margin: auto;
-            z-index: 5;
-        }
-
-        html, body {
+            border: 0px none;
+            background-color: transparent;
             width: 100%;
             height: 100%;
-            margin: 0;
+            z-index: 5;
+
             padding: 0;
-            overflow: hidden;
-            overscroll-behavior: none;
-            background: #000;
+            margin: 0 auto;
+
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 0;
+            right: 0;
+        }
+
+        body {
             font-family: arial;
+            margin: 0;
+            padding: none;
+            background-color:powderblue;
         }
 
         .topright{
