@@ -23,7 +23,7 @@ from pathlib import Path
 # do not rename
 async def custom_site():
     import embed
-    platform.document.body.style.background = "#7f7f7f"
+    platform.document.body.style.background = "#000000"
 
     platform.window.transfer.hidden = true
     platform.window.canvas.style.visibility = "visible"
@@ -181,8 +181,7 @@ function show_infobox() {
     <title>Carbo Turbo</title>
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="viewport" content="height=device-height, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes"/>
 
@@ -220,27 +219,31 @@ function show_infobox() {
         /* the canvas *must not* have any border or padding, or mouse coords will be wrong */
         /* average size of droid screen 470dp x 320dp  */
         canvas.emscripten {
-            border: 0px none;
-            background-color: transparent;
-            width: 100%;
-            height: 100%;
+            border: 0;
+            background-color: black;
+            width: min(100vw, 56.25vh) !important;
+            height: min(100vh, 177.7778vw) !important;
+            width: min(100vw, 56.25dvh) !important;
+            height: min(100dvh, 177.7778vw) !important;
+            aspect-ratio: 9 / 16;
+            image-rendering: pixelated;
+            touch-action: none;
             z-index: 5;
-
             padding: 0;
-            margin: 0 auto;
-
+            margin: auto;
             position: absolute;
-            top: 0;
-            bottom: 0;
-            left: 0;
-            right: 0;
+            inset: 0;
         }
 
-        body {
+        html, body {
             font-family: arial;
             margin: 0;
-            padding: none;
-            background-color:powderblue;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background-color: black;
+            overscroll-behavior: none;
         }
 
         .topright{
